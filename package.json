@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "lint:md": "markdownlint-cli2 AGENTS.md README.md \"doc/**/*.md\""
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.24.2"
+  }
+}
