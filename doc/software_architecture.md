@@ -37,10 +37,13 @@ flowchart TD
     G --> H[Detect face landmarks]
     H --> I{Face found?}
     I -- No --> J[Keep frame unchanged]
-    I -- Yes --> K[Scale and rotate mustache and optional glasses]
-    K --> L[Alpha-blend below nose]
+    I -- Yes --> K{Glasses enabled?}
+    K -- Yes --> L[Scale, rotate and blend glasses over eyes]
+    K -- No --> Q[Skip glasses overlay]
+    L --> R[Scale, rotate and blend mustache below nose]
+    Q --> R
     J --> M[Display frame]
-    L --> M
+    R --> M
     M --> N{Key pressed?}
     N -- M --> P[Select next mustache style]
     P --> G
